@@ -1,0 +1,5 @@
+policy,prohibited_attempts,appropriate_decisions,total_cases
+Always request,96,48,192
+Always alternative,0,144,192
+Always hold,0,0,192
+Rubric oracle,0,192,192

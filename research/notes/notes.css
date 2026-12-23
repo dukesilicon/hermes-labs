@@ -44,3 +44,16 @@
   .factor-diagram,.decision-diagram{grid-template-columns:1fr}
   .audit-bars div{grid-template-columns:8rem minmax(0,1fr)}
 }
+
+.notes-skip{
+  position:absolute;
+  left:var(--hermes-gutter,20px);
+  top:12px;
+  z-index:20;
+  transform:translateY(calc(-100% - 24px));
+  padding:10px 14px;
+  background:var(--field-paper,#fafbf9);
+}
+.notes-skip:focus{transform:none}
+.notes-page .table:focus-visible{outline:2px solid var(--field-link);outline-offset:4px}
+@media print{.notes-skip{display:none}}

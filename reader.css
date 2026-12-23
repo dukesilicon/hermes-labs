@@ -15,3 +15,9 @@
   padding:22px 0;
 }
 .study-main .support-options article p{max-width:65ch}
+
+/* Keep the reading toolbar stable when a saved position becomes available. */
+.reader-tools #resume[hidden]{
+  display:inline-block!important;
+  visibility:hidden;
+}

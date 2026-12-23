@@ -111,11 +111,24 @@
   }
   function wake(){clearTimeout(idleTimer);idleTimer=0;if(!raf&&!document.hidden&&!reduced.matches)raf=requestAnimationFrame(tick);}
   function resize(){costs.length=0;w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,baseline?1.6:(w<650?1.25:1.6));canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);build();draw();}
-  function interact(e){
+  const finePointer=matchMedia("(hover: hover) and (pointer: fine)");
+  let pendingPointer=null,pointerFrame=0;
+  function applyPointer(e){
     if(reduced.matches)return;
     pointer.dx=Math.max(-120,Math.min(120,e.clientX-pointer.x));pointer.dy=Math.max(-120,Math.min(120,e.clientY-pointer.y));pointer.x=e.clientX;pointer.y=e.clientY;energy=Math.min(1,energy+.28);wake();
   }
-  addEventListener('pointermove',interact,{passive:true});
+  addEventListener('pointermove',event=>{
+    if(!finePointer.matches||event.pointerType==='touch'||reduced.matches||document.hidden)return;
+    const margin=w*.12;
+    if(!document.body.classList.contains('home-page')&&event.clientX>margin&&event.clientX<w-margin)return;
+    pendingPointer=event;
+    if(pointerFrame)return;
+    pointerFrame=requestAnimationFrame(()=>{
+      pointerFrame=0;
+      if(!document.hidden&&pendingPointer)applyPointer(pendingPointer);
+      pendingPointer=null;
+    });
+  },{passive:true});
   addEventListener('hermes:navigate',event=>{
     if(reduced.matches||!cells.length)return;
     const {x,y}=event.detail;

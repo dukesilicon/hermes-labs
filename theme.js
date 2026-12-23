@@ -16,7 +16,7 @@
    transitioning=true;control.setAttribute('aria-busy','true');
    const transition=document.startViewTransition(change);
    try{await transition.ready;
-    const reveal=root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${radius}px at ${x}px ${y}px)`]}, {duration:950,easing:'cubic-bezier(.22,.65,.3,1)',fill:'both',pseudoElement:'::view-transition-new(root)'});
+    const reveal=root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${radius}px at ${x}px ${y}px)`]}, {duration:Number.parseFloat(getComputedStyle(root).getPropertyValue("--hermes-appearance"))||280,easing:'cubic-bezier(.22,.65,.3,1)',fill:'both',pseudoElement:'::view-transition-new(root)'});
     await reveal.finished;await transition.finished;
    }catch{transition.skipTransition();}finally{transitioning=false;control.removeAttribute('aria-busy');}
   });

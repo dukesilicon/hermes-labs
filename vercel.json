@@ -266,6 +266,7 @@
     }
   ],
   "rewrites": [
+    {"source": "/research/notes/fic-001", "destination": "/research/notes/fic-001.html"},
     {"source":"/research/notes/affect-001","destination":"/research/notes/affect-001.html"},
     {"source":"/research/notes","destination":"/research/notes/index.html"},
     {"source":"/research/notes/affect-000","destination":"/research/notes/affect-000.html"},

@@ -266,6 +266,8 @@
     }
   ],
   "rewrites": [
+    {"source": "/support/fic-001", "destination": "/support-fic-001.html"},
+    {"source": "/support/artificial-benevolence", "destination": "/support-artificial-benevolence.html"},
     {"source": "/research/notes/fic-001", "destination": "/research/notes/fic-001.html"},
     {"source":"/research/notes/affect-001","destination":"/research/notes/affect-001.html"},
     {"source":"/research/notes","destination":"/research/notes/index.html"},
